@@ -1,0 +1,69 @@
+/*
+  globals.css
+  ----------
+  This file is imported once in layout.tsx and applies to the whole site.
+  We use Tailwind's @layer directives to organise styles into three buckets:
+    - base:       resets, html/body defaults, font smoothing
+    - components: reusable class patterns (e.g. .btn)
+    - utilities:  one-off helpers Tailwind doesn't cover
+*/
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* Smooth font rendering on Mac/retina screens */
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    /* Scroll behaviour — smooth scrolling when clicking anchor links */
+    scroll-behavior: smooth;
+  }
+
+  body {
+    /* Light mode default */
+    background-color: #F4F2EE;
+    color: #0C0C0B;
+    /* Transition so the dark-mode toggle feels smooth */
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  /* Dark mode — applied when <html> has class="dark" */
+  .dark body {
+    background-color: #0E0E0C;
+    color: #F0EEE9;
+  }
+
+  /*
+    Selection highlight — small touch that shows polish.
+    Accent colour for selected text.
+  */
+  ::selection {
+    background-color: #E5421E;
+    color: #F4F2EE;
+  }
+  .dark ::selection {
+    background-color: #E5421E;
+    color: #0E0E0C;
+  }
+}
+
+@layer components {
+  /*
+    .tag — the small uppercase pill used for tech stack labels.
+    We define it here so we don't repeat the same 6 Tailwind classes everywhere.
+  */
+  .tag {
+    @apply text-[10px] tracking-wider uppercase border border-ink-primary/10
+           bg-bg-secondary text-ink-tertiary px-2 py-0.5;
+  }
+  .dark .tag {
+    @apply border-chalk-primary/10 bg-dark-secondary text-chalk-tertiary;
+  }
+
+  /* Section heading pattern — the big Syne display text with accent period */
+  .section-heading {
+    @apply font-display font-extrabold text-5xl tracking-tighter leading-[0.95];
+  }
+}
